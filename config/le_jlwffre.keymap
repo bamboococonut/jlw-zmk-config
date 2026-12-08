@@ -17,8 +17,8 @@
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <150>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
             quick-tap-ms = <220>;
             require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
@@ -131,8 +131,8 @@
         fn_layer {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│  F1      │  F2      │  F3      │  F4      │  F5      │      │  DEL     │  PG_DN   │  UP      │  PG_UP   │ CMD+`    │
-            &kp F1     &kp F2     &kp F3     &kp F4     &kp F5            &kp DEL    &kp PG_DN  &kp UP     &kp PG_UP  &kp LG(GRAVE)
+        //│  BOOT    │  F1      │  F2      │  F3      │  F4      │      │  F5      │  DEL     │  PG_DN   │  UP      │  PG_UP   │
+            &bootloader &kp F1    &kp F2     &kp F3     &kp F4            &kp F5     &kp DEL    &kp PG_DN  &kp UP     &kp PG_UP
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  ESC     │  F6      │  F7      │  F8      │  F9      │      │  HOME    │  LEFT    │  DOWN    │  RIGHT   │  END     │
             &kp ESC    &kp F6     &kp F7     &kp F8     &kp F9            &kp HOME   &kp LEFT   &kp DOWN   &kp RIGHT  &kp END
@@ -153,35 +153,4 @@
             &kp Q      &kp W      &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  A       │  S       │  D       │  F       │  G       │      │  H       │  J       │  K       │  L       │  ' "     │
-            &kp A      &kp S      &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &as SQT
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  Z       │  X       │ C(SFT)   │ CTRL+V   │  B       │      │  N       │  M       │ , <      │ . >      │ / ?      │
-            &kp Z      &kp X      &mt LSHFT C &kp LC(V) &kp B                             &kp N      &kp M      &as COMMA  &as DOT    &as FSLH
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
-                                             &mo 4      &trans    &kp SPACE &trans &mo 4 &trans &trans
-        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
-            >;
-            sensor-bindings = <&inc_dec_kp ESC TAB>;
-        };
-
-        gaming_fn_layer {
-            bindings = <
-        //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│  1       │  2       │  3       │  4       │  5       │      │  6       │  7       │  8       │  9       │  0       │
-            &kp N1     &kp N2     &kp N3     &kp N4     &kp N5                            &kp N6     &kp N7     &kp N8     &kp N9     &kp N0
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │  TAB     │  ESC     │      │          │          │  UP      │          │          │
-            &none      &none      &none      &kp TAB    &kp ESC                           &none      &none      &kp UP     &none      &none
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  F1      │  F2      │  F3      │  F4      │  F5      │      │          │  LEFT    │  DOWN    │  RIGHT   │          │
-            &kp F1     &kp F2     &kp F3     &kp F4     &kp F5                            &none      &kp LEFT   &kp DOWN   &kp RIGHT  &none
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
-                                             &trans     &trans    &trans &trans &trans &trans &trans
-        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
-            >;
-            sensor-bindings = <&inc_dec_kp ESC TAB>;
-        };
-
-    };
-
-};
+            &kp A      &kp S      &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L
