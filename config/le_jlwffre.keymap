@@ -18,14 +18,14 @@
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
-            tapping-term-ms = <200>;
+            tapping-term-ms = <150>;
             quick-tap-ms = <220>;
             require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
         };
         mt: mod_tap {
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <150>;
             quick-tap-ms = <220>;
             require-prior-idle-ms = <125>;
             bindings = <&kp>, <&kp>;
@@ -33,7 +33,7 @@
         as_ht: autoshift_hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            tapping-term-ms = <200>;
+            tapping-term-ms = <150>;
             bindings = <&shifted>, <&kp>;
             flavor = "tap-preferred";
         };
@@ -95,73 +95,91 @@
         default_layer {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮                      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│  Q       │  W       │  F       │  P       │  B       │                      │  J       │  L       │  U       │  Y       │ ' "      │
-            &kp Q      &kp W      &kp F      &kp P      &kp B                             &kp J      &kp L      &kp U      &kp Y      &as SQT
+        //│  Q       │  W       │  E       │  R       │  T       │                      │  Y       │  U       │  I       │  O       │  P       │
+            &kp Q      &kp W      &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P
         //├──────────┼──────────┼──────────┼──────────┼──────────┤                      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  A       │  R       │  S       │  T       │  G       │                      │  M       │  N       │  E       │  I       │ O        │
-            HRML(A,     R,         S,         T)        &kp G                             &kp M      HRMR(N,     E,         I,         O)
+        //│  A       │  R(ALT)  │  S(SFT)  │  T(CTL)  │  G       │                      │  H       │  J(CTL)  │  K(SFT)  │  L(ALT)  │  '(GUI)  │
+            HRML(A,     W,         E,         R)         &kp G                             &kp H      HRMR(J,     K,         L,         SQT)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤                      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  Z       │  X       │  C       │  D       │  V       │                      │  K       │  H       │ , <      │ . >      │ / ?      │
-            &kp Z      &kp X      &kp C      &kp D      &kp V                             &kp K      &kp H      &as COMMA  &as DOT    &as FSLH
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┤                      ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                            &lt 3 TAB  &mt LSHIFT BSPC   &kp C_MUTE      &lt 1 SPACE &lt 2 RET
-        //                                 ╰──────────┴──────────╯                      ╰──────────┴──────────╯
+        //│  Z       │  X       │  C       │  D       │  V       │                      │  N       │  M       │ , <      │ . >      │ / ?      │
+            &kp Z      &kp X      &kp C      &kp D      &kp V                             &kp N      &kp M      &as COMMA  &as DOT    &as FSLH
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┬──────┬──────┼──────┼──────────┼──────────┴──────────┴──────────╯
+                                            &kp TAB    &kp RALT  &lt 1 BSPC &tog 3 &lt 2 SPACE &kp RET &kp LGUI
+        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp PG_DN PG_UP>;
         };
 
         num_layer {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│  ` ~     │          │          │          │          │      │  \ |     │  - _     │  = +     │  [       │  ]       │
-            &as GRAVE  &none      &none      &none      &none             &as BSLH   &as MINUS  &as EQUAL  &as LBKT   &as RBKT
-        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  1 !     │  2 @     │  3 #     │  4 $     │  5 %     │      │  6 ^     │  7 &     │  8 *     │  9 (     │  0 )     │
             &as N1     &as N2     &as N3     &as N4     &as N5            &as N6     &as N7     &as N8     &as N9     &as N0
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │      │          │          │          │          │          │
-            &none      &none      &none      &none      &none             &none      &none      &trans     &trans     &as SEMI
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                             &trans     &trans    &trans  &trans     &trans
-        //                                 ╰──────────┴──────────╯      ╰──────────┴──────────╯
+        //│  !       │  @       │  #       │  $       │  %       │      │  ^       │  &       │  *       │  = +     │  - _     │
+            &kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT         &kp CARET  &kp AMPS   &kp ASTRK  &as EQUAL  &as MINUS
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│  \ |     │  ; :     │  {       │  [       │  (       │      │  )       │  ]       │  }       │  . >     │  ` ~     │
+            &as BSLH   &as SEMI   &kp LBRC   &as LBKT   &kp LPAR          &kp RPAR   &as RBKT   &kp RBRC   &as DOT    &as GRAVE
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
+                                             &kp LSHFT  &trans    &trans &to 2  &trans &trans &trans
+        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
 
         fn_layer {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │          │          │          │      │          │          │          │  F11     │  F12     │
-            &bt BT_CLR  &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none      &none      &none      &none      &kp F11    &kp F12
+        //│  F1      │  F2      │  F3      │  F4      │  F5      │      │  DEL     │  PG_DN   │  UP      │  PG_UP   │ CMD+`    │
+            &kp F1     &kp F2     &kp F3     &kp F4     &kp F5            &kp DEL    &kp PG_DN  &kp UP     &kp PG_UP  &kp LG(GRAVE)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  F1      │  F2      │  F3      │  F4      │  F5      │      │  F6      │  F7      │  F8      │  F9      │  F10     │
-            HRML(F1,    F2,        F3,        F4)       &kp F5            &kp F6     HRMR(F7,    F8,        F9,        F10)
+        //│  ESC     │  F6      │  F7      │  F8      │  F9      │      │  HOME    │  LEFT    │  DOWN    │  RIGHT   │  END     │
+            &kp ESC    &kp F6     &kp F7     &kp F8     &kp F9            &kp HOME   &kp LEFT   &kp DOWN   &kp RIGHT  &kp END
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │      │          │          │          │          │          │
-            &none      &none      &none      &none      &none             &none      &none      &none      &none      &none
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                             &trans     &trans    &trans  &trans     &trans
-        //                                 ╰──────────┴──────────╯      ╰──────────┴──────────╯
+        //│  CAPS    │  F10     │  F11     │  F12     │  BT_CLR  │      │  BT0     │  BT1     │  BT2     │          │  RSHFT   │
+            &kp CAPS   &kp F10    &kp F11    &kp F12    &bt BT_CLR        &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none  &kp RSHFT
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
+                                             &trans     &trans    &trans &to 0  &trans &trans &trans
+        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
 
         nav_layer {
             bindings = <
         //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
-        //│          │          │          │          │          │      │  HOME    │          │  UP      │          │  PG_UP   │
-            &none      &none  &kp LS(LG(N4)) &kp LS(LG(S)) &none         &kp HOME   &none      &kp UP     &none      &kp PG_UP
+        //│  Q       │  W       │  E       │  R       │  T       │      │  Y       │  U       │  I       │  O       │  P       │
+            &kp Q      &kp W      &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  LGUI    │  LALT    │  LCTRL   │          │          │      │  END     │  LEFT    │  DOWN    │  RIGHT   │  PG_DN   │
-            &kp LGUI   &kp LALT   &kp LCTRL  &studio_unlock      &none             &kp END    &kp LEFT   &kp DOWN  &kp RIGHT  &kp PG_DN
+        //│  A       │  S       │  D       │  F       │  G       │      │  H       │  J       │  K       │  L       │  ' "     │
+            &kp A      &kp S      &kp D      &kp F      &kp G                             &kp H      &kp J      &kp K      &kp L      &as SQT
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│          │          │          │          │          │      │          │          │          │          │          │
-            &none      &none      &kp C_MUTE &kp C_VOL_DN &kp C_VOL_UP    &none      &none      &none      &none      &none
-        //╰──────────┴──────────┴──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┴──────────┴──────────╯
-                                             &trans     &trans    &trans  &trans     &trans
-        //                                 ╰──────────┴──────────╯      ╰──────────┴──────────╯
+        //│  Z       │  X       │ C(SFT)   │ CTRL+V   │  B       │      │  N       │  M       │ , <      │ . >      │ / ?      │
+            &kp Z      &kp X      &mt LSHFT C &kp LC(V) &kp B                             &kp N      &kp M      &as COMMA  &as DOT    &as FSLH
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
+                                             &mo 4      &trans    &kp SPACE &trans &mo 4 &trans &trans
+        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
             >;
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp ESC TAB>;
+        };
+
+        gaming_fn_layer {
+            bindings = <
+        //╭──────────┬──────────┬──────────┬──────────┬──────────╮      ╭──────────┬──────────┬──────────┬──────────┬──────────╮
+        //│  1       │  2       │  3       │  4       │  5       │      │  6       │  7       │  8       │  9       │  0       │
+            &kp N1     &kp N2     &kp N3     &kp N4     &kp N5                            &kp N6     &kp N7     &kp N8     &kp N9     &kp N0
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│          │          │          │  TAB     │  ESC     │      │          │          │  UP      │          │          │
+            &none      &none      &none      &kp TAB    &kp ESC                           &none      &none      &kp UP     &none      &none
+        //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
+        //│  F1      │  F2      │  F3      │  F4      │  F5      │      │          │  LEFT    │  DOWN    │  RIGHT   │          │
+            &kp F1     &kp F2     &kp F3     &kp F4     &kp F5                            &none      &kp LEFT   &kp DOWN   &kp RIGHT  &none
+        //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
+                                             &trans     &trans    &trans &trans &trans &trans &trans
+        //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
+            >;
+            sensor-bindings = <&inc_dec_kp ESC TAB>;
         };
 
     };
