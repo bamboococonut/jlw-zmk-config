@@ -98,7 +98,7 @@
         //│  Q       │  W       │  E       │  R       │  T       │                      │  Y       │  U       │  I       │  O       │  P       │
             &kp Q      &kp W      &kp E      &kp R      &kp T                             &kp Y      &kp U      &kp I      &kp O      &kp P
         //├──────────┼──────────┼──────────┼──────────┼──────────┤                      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  A       │  R(ALT)  │  S(SFT)  │  T(CTL)  │  G       │                      │  H       │  J(CTL)  │  K(SFT)  │  L(ALT)  │  '(GUI)  │
+        //│  A       │  W(ALT)  │  E(SFT)  │  R(CTL)  │  G       │                      │  H       │  J(CTL)  │  K(SFT)  │  L(ALT)  │  '(GUI)  │
             HRML(A,     W,         E,         R)         &kp G                             &kp H      HRMR(J,     K,         L,         SQT)
         //├──────────┼──────────┼──────────┼──────────┼──────────┤                      ├──────────┼──────────┼──────────┼──────────┼──────────┤
         //│  Z       │  X       │  C       │  D       │  V       │                      │  N       │  M       │ , <      │ . >      │ / ?      │
@@ -137,8 +137,8 @@
         //│  ESC     │  F6      │  F7      │  F8      │  F9      │      │  HOME    │  LEFT    │  DOWN    │  RIGHT   │  END     │
             &kp ESC    &kp F6     &kp F7     &kp F8     &kp F9            &kp HOME   &kp LEFT   &kp DOWN   &kp RIGHT  &kp END
         //├──────────┼──────────┼──────────┼──────────┼──────────┤      ├──────────┼──────────┼──────────┼──────────┼──────────┤
-        //│  CAPS    │  F10     │  F11     │  F12     │  BT_CLR  │      │  BT0     │  BT1     │  BT2     │          │  RSHFT   │
-            &kp CAPS   &kp F10    &kp F11    &kp F12    &bt BT_CLR        &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none  &kp RSHFT
+        //│  CAPS    │  F10     │  F11     │  F12     │  BT_CLR  │      │  BT0     │  BT1     │  BT2     │ UNLOCK   │  RSHFT   │
+            &kp CAPS   &kp F10    &kp F11    &kp F12    &bt BT_CLR        &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &studio_unlock &kp RSHFT
         //╰──────────┴──────────┴──────────┼──────────┼──────────┼──────┼──────┼──────┼──────┼──────────┼──────────┴──────────┴──────────╯
                                              &trans     &trans    &trans &to 0  &trans &trans &trans
         //                                 ╰──────────┴──────────┴──────┴──────┴──────┴──────┴──────────╯
