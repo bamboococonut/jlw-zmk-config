@@ -9,11 +9,25 @@
 #include <dt-bindings/zmk/bt.h>
 
 // Home row mods macro (GASC)
-#define HRML(k1,k2,k3,k4) &ht LGUI k1 &ht LALT k2 &ht LSHFT k3 &ht LCTRL k4
-#define HRMR(k1,k2,k3,k4) &ht RCTRL k1 &ht RSHFT k2 &ht LALT k3 &ht RGUI k4
+#define HRML(k1,k2,k3,k4) &hrm LGUI k1 &hrm LALT k2 &hrm LSHFT k3 &hrm LCTRL k4
+#define HRMR(k1,k2,k3,k4) &hrm RCTRL k1 &hrm RSHFT k2 &hrm LALT k3 &hrm RGUI k4
+
+// Right-hand key indices (0-indexed) for positional hold-tap triggering
+#define RIGHT_HAND_KEYS 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 34 35 36
 
 / {
     behaviors {
+        hrm: homerow_mods {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <210>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <50>;
+            hold-trigger-key-positions = <RIGHT_HAND_KEYS>;
+            hold-trigger-on-release;
+            bindings = <&kp>, <&kp>;
+        };
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
